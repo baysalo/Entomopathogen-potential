@@ -59,4 +59,4 @@ Exact kinetic checkpoints at 1.8 h and 2.5 h
 All figures are exported at 300 DPI with white backgrounds and LZW-compressed TIFF support.
 
 Citation
-İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026). Nano-Immobilization of a Novel Serratia marcescens GBS19 Chitinase Against Tuta absoluta: Evaluating the Kinetic Limitations of Monomeric Formulations and the Requirement for Multi-Enzyme Synergy. (Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr).
+İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026) (Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr; obaysal@worc.ac.uk).
