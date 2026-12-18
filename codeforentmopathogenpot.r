@@ -1,7 +1,7 @@
 # ==============================================================================
-# SCRIPT: GBS19_Master_Analysis_Revised.R
+# SCRIPT: GBS19_Master_Analysis.R
 # TITLE:  Exploratory Genomic Annotation, Reproducible Sensitivity Analysis,
-#         and Hypothesis-Generating Kinetic Modeling (S. marcescens GBS19)
+#         and Hypothesis-Generating Kinetic Modeling 
 # NOTE:   All genomic predictions represent sequence-similarity hypotheses.
 #         Kinetic curves represent assumption-based simulations, not
 #         independent experimental validation or intrinsic efficacy ceilings.
