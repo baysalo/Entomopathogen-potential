@@ -40,7 +40,7 @@ Usage
 Clone this repository:
 
 Bash
-git clone [https://github.com/yourusername/GBS19-Tuta-Kinetics.git](https://github.com/yourusername/GBS19-Tuta-Kinetics.git)
+git clone [https://github.com/baysalo/GBS19-Tuta-Kinetics.git](https://github.com/baysalo/GBS19-Tuta-Kinetics.git)
 cd GBS19-Tuta-Kinetics
 Open GBS19_Master_Analysis_Revised.R in RStudio (or run from terminal):
 
@@ -48,7 +48,7 @@ Bash
 Rscript GBS19_Master_Analysis_Revised.R
 Inspect the console output for:
 
-Formatted Table 7 (Putative virulence-associated proteins)
+Formatted Table (Putative virulence-associated proteins)
 
 T6SS Core Component Audit summary (detected / 13)
 
