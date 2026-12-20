@@ -1,4 +1,4 @@
-# GBS19 vs. *Tuta absoluta*: Genomic Annotation & Hypothesis-Generating Kinetic Modeling
+# GBS19 vs. *Tuta absoluta*: Genomic Annotation & Hypothetical- Kinetic Modeling
 
 This repository hosts the reproducible R analysis pipeline (`GBS19_Master_Analysis_Revised.R`) supporting our study on the recombinant 61.1 kDa chitinase (**GBS19_ChiA**) from *Serratia marcescens* GBS19, immobilized on starch-coated silica nanoparticles for evaluation against the tomato leafminer (*Tuta absoluta*).
 
