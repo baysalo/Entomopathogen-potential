@@ -17,20 +17,6 @@ library(tidyr)
 library(patchwork)
 library(knitr)
 
-# Shared publication theme
-journal_theme <- theme_minimal(base_size = 11) +
-  theme(
-    plot.title = element_text(face = "bold", size = 11, hjust = 0, color = "#1A1A1A"),
-    plot.subtitle = element_text(size = 8.5, color = "#4A4A4A", margin = margin(b = 6)),
-    axis.title = element_text(face = "bold", size = 9.5, color = "#222222"),
-    axis.text = element_text(size = 8.5, color = "#333333"),
-    legend.title = element_text(face = "bold", size = 8.5),
-    legend.text = element_text(size = 8),
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_line(color = "#ECECEC", linewidth = 0.4),
-    panel.border = element_rect(color = "#CCCCCC", fill = NA, linewidth = 0.6)
-  )
-
 # ==============================================================================
 # Putative Virulence-Associated Proteins (Point 8)
 # ==============================================================================
@@ -70,9 +56,9 @@ table7_putative <- data.frame(
   stringsAsFactors = FALSE
 )
 
-write.csv(table7_putative, "Table7_Putative_Virulence_Associated_Proteins.csv", row.names = FALSE)
-cat("\n=== Table 7: Putative virulence-associated proteins (GBS19 genome) ===\n")
-print(kable(table7_putative, digits = 3))
+write.csv(table7_putative, "Table_Putative_Virulence_Associated_Proteins.csv", row.names = FALSE)
+cat("\n=== Table: Putative virulence-associated proteins (GBS19 genome) ===\n")
+print(kable(table_putative, digits = 3))
 
 # ==============================================================================
 T6SS COMPONENT COMPLETENESS CHECK 
