@@ -17,7 +17,7 @@ This repository hosts the reproducible R analysis pipeline (`GBS19_Master_Analys
    The **2.5-h** leaf-penetration mark is a literature-based **post-hatching model assumption** and was not directly measured as the surface exposure duration for the second-instar (L2) larvae transferred onto treated leaf discs in the bioassays.
 
 4. **Sequence-Based Genomic Annotations (Exploratory):**  
-   * **Table 7 (`Table7_Putative_Virulence_Associated_Proteins.csv`)** distinguishes sequence similarity, predicted localization, domain evidence, and evidence tier (including reference accessions, alignment coverage/length, and E-values). Low-stringency hits such as the 34.2%-identity Vip3A-like sequence are flagged strictly as **exploratory**.
+   * **Table (`Table_Putative_Virulence_Associated_Proteins.csv`)** distinguishes sequence similarity, predicted localization, domain evidence, and evidence tier (including reference accessions, alignment coverage/length, and E-values). Low-stringency hits such as the 34.2%-identity Vip3A-like sequence are flagged strictly as **exploratory**.
    * **T6SS Component Audit:** Lists core structural genes (`tssA`–`tssM`, `clpV`) detected in the assembly; presence of `hcp` and `vgrG` alone is not used to claim a complete or insect-active secretion system.
    * **Enrichment Analysis:** Runs `fisher.test()` directly on the verified contingency matrix and prints the exact odds ratio, 95% confidence interval, and exact *P*-value to ensure full numerical consistency.
 
@@ -26,7 +26,7 @@ This repository hosts the reproducible R analysis pipeline (`GBS19_Master_Analys
 ```text
 ├── GBS19_Master_Analysis_Revised.R                # Main analysis & plotting script
 ├── README.md                                      # Repository documentation
-├── Table7_Putative_Virulence_Associated_Proteins.csv  # Generated putative annotation table
+├── Table_Putative_Virulence_Associated_Proteins.csv  # Generated putative annotation table
 ├── GBS19_Revised_Kinetic_and_Bioassay_300DPI.png  # Composite simulation & bioassay figure (300 DPI)
 ├── GBS19_Revised_Kinetic_and_Bioassay_300DPI.tiff # LZW-compressed journal-ready TIFF (300 DPI)
 └── GBS19_Enrichment_Reconciled_300DPI.png         # Reconciled Fisher's exact test plot (300 DPI)
