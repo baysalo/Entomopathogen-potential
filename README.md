@@ -47,7 +47,10 @@ Check the console output for the exact baseline checkpoints (3.54 h for 15 * t^1
 
 Citation
 
-İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026). Nano-Immobilization of a Novel Serratia marcescens GBS19 Chitinase Against Tuta absoluta: Evaluating the Kinetic Limitations of Monomeric Formulations and the Requirement for Multi-Enzyme Synergy. (Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr; obaysal@worc.ac.uk)
+İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026). 
+Nano-Immobilization of a Novel Serratia marcescens GBS19 Chitinase Against Tuta absoluta: E
+valuating the Kinetic Limitations of Monomeric Formulations and the Requirement for Multi-Enzyme Synergy. 
+(Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr; obaysal@worc.ac.uk)
 
 
 
