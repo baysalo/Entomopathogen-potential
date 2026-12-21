@@ -1,62 +1,69 @@
-# GBS19 vs. *Tuta absoluta*: Genomic Annotation & Hypothetical- Kinetic Modeling
+# GBS19 vs. *Tuta absoluta*: Kinetic Modeling & Sensitivity Analysis
 
-This repository hosts the reproducible R analysis pipeline (`GBS19_Master_Analysis_Revised.R`) supporting our study on the recombinant 61.1 kDa chitinase (**GBS19_ChiA**) from *Serratia marcescens* GBS19, immobilized on starch-coated silica nanoparticles for evaluation against the tomato leafminer (*Tuta absoluta*).
+This repository contains the reproducible R pipeline (`GBS19_Sensitivity_and_KmVmax_Analysis.R`) supporting the manuscript on recombinant chitinase (**GBS19_ChiA**, 61.1 kDa) from *Serratia marcescens* GBS19 immobilized onto starch-coated silica nanoparticles against the tomato leafminer (*Tuta absoluta*).
 
-## Overview & Key Scope
+## Overview & Key Clarifications
 
-1. **Observed Bioassay Efficacy (Not an Intrinsic Ceiling):**  
-   Under the tested laboratory conditions (5000 U/mL, Day 6), the starch-coated silica nanoparticle formulation achieved a maximum observed larval mortality of **62.5%** (compared with **25.0%** for free purified chitinase), while preserving 85% activity over 10 weeks of storage. This maximum observed value reflects performance under the tested conditions rather than an intrinsic biological efficacy ceiling.
+1. **Observed Bioassay Efficacy:**  
+   Under the tested laboratory conditions (5000 U/mL, Day 6), the immobilized single-enzyme nanoformulation achieved a maximum observed larval mortality of **62.5%** (compared with **25.0%** for free purified chitinase), while retaining **85%** activity over 10 weeks of storage. This value reflects performance under the tested conditions rather than an intrinsic biological efficacy ceiling.
 
-2. **Hypothesis-Generating Kinetic Simulation:**  
-   The R-based kinetic model compares a linear single-enzyme softening assumption (`k = 18.0%/h`) against a hypothetical combined-activity curve (`k = 25.0`, `α = 1.6`, with a sensitivity ribbon spanning `k = 18–32` and `α = 1.3–1.9`).  
-   * At **1.8 h**, the assumed single-enzyme curve reaches **32.4%**.  
-   * At **2.5 h**, the assumed single-enzyme curve reaches **45.0%**.  
-   Under the simulation assumptions, greater combined chitinolytic activity reduces the modeled time required to reach a hypothetical damage threshold. These curves represent **a testable hypothesis**, not experimental evidence of synergy or independent predictive validation.
+2. **Reconciled Baseline Equations (Hypothesis-Generating):**  
+   The illustrative baseline model compares three dimensionless curves over time `t` (hours):
+   * `larval_entry = min(100, (100 / 2.5) * t)` — assumed 2.5-h post-hatching leaf-penetration window
+   * `static_enzyme = min(100, 18 * t)` — reaches **45.0%** at 2.5 h and **100%** at **5.56 h**
+   * `gbs19_living = min(100, 15 * t^1.5)` — reaches **59.3%** at 2.5 h and **100%** at **3.54 h**  
+   These parameters are heuristic, assumption-based inputs used to explore hypotheses—not empirically fitted cuticular-erosion rates or independent validation. Note that the **2.5-h** window is a literature-based post-hatching assumption rather than a directly measured surface exposure duration for second-instar (L2) larvae transferred onto treated leaf discs.
 
-3. **Modeled Exposure Window vs. Experimental Life Stage:**  
-   The **2.5-h** leaf-penetration mark is a literature-based **post-hatching model assumption** and was not directly measured as the surface exposure duration for the second-instar (L2) larvae transferred onto treated leaf discs in the bioassays.
+3. **Parametric Sensitivity Analysis (Section 2.9):**  
+   The script systematically evaluates how the time to reach a hypothetical damage threshold (`D_thresh` = 60%, 80%, 100%) changes across:
+   * Combined activity coefficient: `k_triad` ∈ {10, 15, 20, 25, 30}
+   * Synergy exponent: `alpha` ∈ {1.2, 1.5, 1.8, 2.0}  
+   Results are exported to `GBS19_Sensitivity_Analysis_Table.csv` and plotted as a heatmap highlighting parameter combinations that meet the ≤ 2.5-h threshold.
 
-4. **Sequence-Based Genomic Annotations (Exploratory):**  
-   * **Table (`Table_Putative_Virulence_Associated_Proteins.csv`)** distinguishes sequence similarity, predicted localization, domain evidence, and evidence tier (including reference accessions, alignment coverage/length, and E-values). Low-stringency hits such as the 34.2%-identity Vip3A-like sequence are flagged strictly as **exploratory**.
-   * **T6SS Component Audit:** Lists core structural genes (`tssA`–`tssM`, `clpV`) detected in the assembly; presence of `hcp` and `vgrG` alone is not used to claim a complete or insect-active secretion system.
-   * **Enrichment Analysis:** Runs `fisher.test()` directly on the verified contingency matrix and prints the exact odds ratio, 95% confidence interval, and exact *P*-value to ensure full numerical consistency.
+4. **Exploratory $K_m/V_{max}$ Conversion Bridge:**  
+   In vitro Michaelis–Menten parameters measured on colloidal chitin (Table 3.4) are scaled into hypothetical cuticular-damage proxies using a dimensionless accessibility factor (`phi` ∈ {0.005, 0.01, 0.02}) at reference substrate concentration `[S] = 10.0 mg/mL`:
+   * **Free ChiA:** $K_m = 3.12\text{ mg/mL}$, $V_{max} = 16.32\text{ mg/mL}\cdot\text{min}$
+   * **Immobilized ChiA:** $K_m = 4.05\text{ mg/mL}$, $V_{max} = 15.71\text{ mg/mL}\cdot\text{min}$
 
 ## Repository Structure
 
 ```text
-├── GBS19_Master_Analysis_Revised.R                # Main analysis & plotting script
-├── README.md                                      # Repository documentation
-├── Table_Putative_Virulence_Associated_Proteins.csv  # Generated putative annotation table
-├── GBS19_Revised_Kinetic_and_Bioassay_300DPI.png  # Composite simulation & bioassay figure (300 DPI)
-├── GBS19_Revised_Kinetic_and_Bioassay_300DPI.tiff # LZW-compressed journal-ready TIFF (300 DPI)
-└── GBS19_Enrichment_Reconciled_300DPI.png         # Reconciled Fisher's exact test plot (300 DPI)
+├── GBS19_Sensitivity_and_KmVmax_Analysis.R  # Baseline check, sensitivity grid, & Km/Vmax scaling
+├── README.md                                # Repository documentation
+├── GBS19_Sensitivity_Analysis_Table.csv     # Generated sensitivity matrix output
+└── GBS19_Sensitivity_Analysis_300DPI.png    # Combined heatmap & Km/Vmax figure (300 DPI)
 
 Requirements & Installation
-The script requires R (≥ 4.0.0) and the following CRAN packages (auto-installed if missing):
-
-R
+Requires R (≥ 4.0.0) and the following CRAN packages (automatically installed if missing):
 install.packages(c("ggplot2", "dplyr", "tidyr", "patchwork", "knitr"))
 Usage
-Clone this repository:
+Clone the repository:
 
-Bash
-git clone [https://github.com/baysalo/GBS19-Tuta-Kinetics.git](https://github.com/baysalo/GBS19-Tuta-Kinetics.git)
-cd GBS19-Tuta-Kinetics
-Open GBS19_Master_Analysis_Revised.R in RStudio (or run from terminal):
+Run the script in RStudio or from the terminal:
 
-Bash
-Rscript GBS19_Master_Analysis_Revised.R
-Inspect the console output for:
+Rscript GBS19_Sensitivity_and_KmVmax_Analysis.R
 
-Formatted Table (Putative virulence-associated proteins)
-
-T6SS Core Component Audit summary (detected / 13)
-
-Exact Fisher's Exact Test contingency table, odds ratio, 95% CI, and P-value
-
-Exact kinetic checkpoints at 1.8 h and 2.5 h
-
-All figures are exported at 300 DPI with white backgrounds and LZW-compressed TIFF support.
+Check the console output for the exact baseline checkpoints (3.54 h for 15 * t^1.5 and 45.0% at 2.5 h for 18 * t) and the formatted sensitivity summary table.
 
 Citation
-İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026) (Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr; obaysal@worc.ac.uk).
+
+İspirli, Y., Can, A., Keçeci, M., Şahin, S. S., Ayan, S. E., & Baysal, Ö. (2026). Nano-Immobilization of a Novel Serratia marcescens GBS19 Chitinase Against Tuta absoluta: Evaluating the Kinetic Limitations of Monomeric Formulations and the Requirement for Multi-Enzyme Synergy. (Corresponding author: Ö. Baysal, omurbaysal@mu.edu.tr; obaysal@worc.ac.uk)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
